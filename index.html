@@ -1,0 +1,620 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Taller de celulares</title>
+<meta name="claude:search" content="Aplicación interactiva con guías ilustradas para reparar celulares paso a paso: cambio de pantalla, batería, puerto de carga, cámara, altavoz y daño por agua. Incluye diagnóstico rápido por síntoma, catálogo de herramientas y reglas de seguridad, con ilustraciones a color. También conocido como manual de reparación de teléfonos móviles o guía de servicio técnico.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: banco de trabajo — encabezado con pieza explotada, rejilla de guías, visor paso a paso con escenario ilustrado */
+:root{
+  --bg:#edf3f6; --surface:#ffffff; --surface2:#f6f9fb; --ink:#13202b; --muted:#566878; --line:#d3dee6;
+  --accent:#0d9488; --accent-ink:#ffffff; --accent-soft:#d5f1ec;
+  --hot:#f0642f; --hot-soft:#ffe6da; --warn:#b45309; --warn-soft:#fff3d6; --ok:#15803d; --ok-soft:#dcf5e3;
+  --stage:#dbe8ef; --stage-grid:#c9dae4;
+  --f-display:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;
+  --f-body:"Figtree",ui-sans-serif,system-ui,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0c141a; --surface:#142029; --surface2:#182631; --ink:#e7f0f5; --muted:#93a7b6; --line:#253641;
+  --accent:#2dd4bf; --accent-ink:#06201d; --accent-soft:#123a37;
+  --hot:#ff8a5c; --hot-soft:#3a2219; --warn:#fbbf24; --warn-soft:#33280f; --ok:#4ade80; --ok-soft:#12301d;
+  --stage:#1a2a35; --stage-grid:#22364333; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0c141a; --surface:#142029; --surface2:#182631; --ink:#e7f0f5; --muted:#93a7b6; --line:#253641;
+  --accent:#2dd4bf; --accent-ink:#06201d; --accent-soft:#123a37;
+  --hot:#ff8a5c; --hot-soft:#3a2219; --warn:#fbbf24; --warn-soft:#33280f; --ok:#4ade80; --ok-soft:#12301d;
+  --stage:#1a2a35; --stage-grid:#22364333; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1120px;margin:0 auto}
+h1,h2,h3{font-family:var(--f-display);line-height:1.1;text-wrap:balance;margin:0}
+p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+
+/* Barra */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:18px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--f-display);font-weight:800;font-size:20px;background:none;border:0;padding:0}
+.brand-mark{width:34px;height:34px;border-radius:10px;background:var(--accent);display:grid;place-items:center}
+.nav{display:flex;gap:6px;flex-wrap:wrap}
+.nav button{background:none;border:1px solid transparent;border-radius:999px;padding:6px 12px;font-weight:600;color:var(--muted)}
+.nav button:hover{color:var(--ink);border-color:var(--line)}
+
+/* Hero */
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:32px;align-items:center;padding-block:20px 36px}
+.hero h1{font-size:clamp(36px,5.4vw,62px);font-weight:800;letter-spacing:-.02em}
+.hero h1 em{font-style:normal;color:var(--hot)}
+.hero p{color:var(--muted);font-size:18px;max-width:46ch;margin-top:16px}
+.hero-stats{display:flex;gap:22px;margin-top:24px;flex-wrap:wrap}
+.hero-stats div{display:flex;flex-direction:column}
+.hero-stats b{font-family:var(--f-display);font-size:28px}
+.hero-stats span{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.hero-art{background:var(--stage);border-radius:24px;padding:12px;position:relative;overflow:hidden}
+.hero-art svg{width:100%;height:auto;display:block}
+
+/* Secciones */
+section{padding-block:28px}
+.sec-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:18px;flex-wrap:wrap}
+.sec-head h2{font-size:clamp(26px,3.4vw,36px);font-weight:700}
+.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:6px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 14px;font-weight:600;font-size:14px}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+/* Tarjetas de guía */
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;text-align:left;padding:0;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 30px -18px #0b2a3a66}
+.card .art{background:var(--stage);aspect-ratio:3/2;display:block;max-width:100%}
+.card .art svg{width:100%;height:100%;display:block}
+.card .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h3{font-size:21px;font-weight:700}
+.card p{color:var(--muted);font-size:15px}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+.pill{font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;display:inline-flex;align-items:center;gap:5px}
+.pill.facil{background:var(--ok-soft);color:var(--ok)}
+.pill.media{background:var(--warn-soft);color:var(--warn)}
+.pill.dificil{background:var(--hot-soft);color:var(--hot)}
+.pill.time{background:var(--surface2);color:var(--muted);border:1px solid var(--line)}
+
+/* Diagnóstico */
+.diag{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:18px;align-items:start}
+.symptoms{display:flex;flex-direction:column;gap:8px}
+.sym{display:flex;align-items:center;gap:12px;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-weight:600}
+.sym .dot{width:10px;height:10px;border-radius:50%;background:var(--line);flex:none}
+.sym[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.sym[aria-pressed="true"] .dot{background:var(--accent)}
+.diag-out{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.diag-out h3{font-size:24px}
+.causes{display:flex;flex-direction:column;gap:10px;margin:0;padding:0;list-style:none}
+.causes li{display:grid;grid-template-columns:56px 1fr;gap:12px;align-items:center}
+.bar{height:8px;border-radius:99px;background:var(--surface2);border:1px solid var(--line);overflow:hidden;grid-column:1/-1}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:99px}
+.pct{font-family:var(--f-mono);font-weight:700;color:var(--accent)}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:var(--accent-ink);border:0;border-radius:12px;padding:10px 16px;font-weight:700;align-self:flex-start}
+.btn.ghost{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.4;cursor:default}
+
+/* Herramientas */
+.tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.tool{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:6px}
+.tool .art{background:var(--stage);border-radius:12px;aspect-ratio:4/3}
+.tool .art svg{width:100%;height:100%;display:block}
+.tool h3{font-size:17px;font-weight:700;font-family:var(--f-body)}
+.tool p{font-size:14px;color:var(--muted)}
+
+/* Seguridad */
+.safety{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.rule{border-radius:16px;padding:18px;background:var(--surface);border:1px solid var(--line);display:flex;gap:14px}
+.rule .ic{width:42px;height:42px;border-radius:12px;flex:none;display:grid;place-items:center;background:var(--hot-soft)}
+.rule h3{font-size:17px;font-family:var(--f-body);font-weight:700;margin-bottom:4px}
+.rule p{font-size:14px;color:var(--muted)}
+
+/* Visor de guía */
+.guide-top{display:flex;align-items:center;gap:12px;padding-block:8px 16px;flex-wrap:wrap}
+.back{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 14px;font-weight:600}
+.guide-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end;margin-bottom:20px}
+.guide-head h1{font-size:clamp(32px,4.6vw,52px);font-weight:800;letter-spacing:-.02em}
+.guide-head p{color:var(--muted);margin-top:8px;max-width:60ch}
+.viewer{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px;align-items:start}
+.stage{background:var(--stage);border-radius:22px;position:relative;overflow:hidden;
+  background-image:linear-gradient(var(--stage-grid) 1px,transparent 1px),linear-gradient(90deg,var(--stage-grid) 1px,transparent 1px);background-size:24px 24px}
+.stage svg{width:100%;height:auto;display:block}
+.stage .badge{position:absolute;top:14px;left:14px;background:var(--surface);border-radius:999px;padding:4px 12px;font-family:var(--f-mono);font-size:13px;font-weight:700;border:1px solid var(--line)}
+.step-panel{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.step-panel h2{font-size:26px;font-weight:700}
+.step-panel .txt{font-size:16.5px}
+.step-panel ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.callout{border-radius:14px;padding:12px 14px;font-size:15px;display:flex;gap:10px;align-items:flex-start}
+.callout.warn{background:var(--warn-soft);color:var(--ink)}
+.callout.warn b{color:var(--warn)}
+.callout.tip{background:var(--accent-soft)}
+.callout.tip b{color:var(--accent)}
+.stepper{display:flex;align-items:center;gap:10px;margin-top:4px;flex-wrap:wrap}
+.dots{display:flex;gap:6px;flex:1;min-width:120px}
+.dots button{flex:1;height:8px;border-radius:99px;border:0;background:var(--line);padding:0}
+.dots button.done{background:var(--accent)}
+.dots button.cur{background:var(--hot)}
+.side{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:20px}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px}
+.box h3{font-size:18px;margin-bottom:10px;font-family:var(--f-body);font-weight:700}
+.checklist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.checklist label{display:flex;gap:10px;align-items:center;cursor:pointer}
+.checklist input{width:18px;height:18px;accent-color:var(--accent)}
+.checklist input:checked + span{text-decoration:line-through;color:var(--muted)}
+.steps-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px}
+.steps-list button{width:100%;text-align:left;background:none;border:0;border-radius:10px;padding:7px 10px;display:flex;gap:10px;align-items:center}
+.steps-list button:hover{background:var(--surface2)}
+.steps-list button.cur{background:var(--accent-soft);font-weight:700}
+.steps-list .n{font-family:var(--f-mono);font-size:12px;color:var(--muted);width:22px}
+
+footer{color:var(--muted);font-size:14px;padding-block:30px 40px;border-top:1px solid var(--line);margin-top:20px}
+
+/* Animaciones de ilustración */
+@keyframes pulse{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.8)}}
+.pulse{transform-box:fill-box;transform-origin:center;animation:pulse 1.6s ease-out infinite}
+@keyframes wave{0%{transform:translateY(0);opacity:1}100%{transform:translateY(-14px);opacity:0}}
+.wave{animation:wave 1.4s ease-out infinite}
+.wave.d2{animation-delay:.45s}.wave.d3{animation-delay:.9s}
+@keyframes nudge{0%,100%{transform:translate(0,0)}50%{transform:translate(var(--nx,0),var(--ny,-6px))}}
+.nudge{animation:nudge 1.8s ease-in-out infinite}
+@keyframes fadeup{from{opacity:.001;transform:translateY(6px)}to{opacity:1;transform:none}}
+.fade{animation:fadeup .35s ease-out}
+@media (prefers-reduced-motion:reduce){.pulse,.wave,.nudge,.fade{animation:none}.card{transition:none}}
+
+@media (max-width:900px){
+  .hero,.diag,.viewer{grid-template-columns:1fr}
+  .grid,.safety{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tools{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:600px){
+  .grid,.safety,.side{grid-template-columns:1fr}
+  .nav{display:none}
+  .guide-head{grid-template-columns:1fr}
+}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <button class="brand" id="home-btn" aria-label="Inicio">
+      <span class="brand-mark"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="6" y="2" width="12" height="20" rx="3" stroke="#fff" stroke-width="2"/><path d="M10 18h4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></span>
+      Taller de celulares
+    </button>
+    <nav class="nav" aria-label="Secciones">
+      <button data-go="guias">Guías</button>
+      <button data-go="diagnostico">Diagnóstico</button>
+      <button data-go="herramientas">Herramientas</button>
+      <button data-go="seguridad">Seguridad</button>
+    </nav>
+  </header>
+
+  <main id="home">
+    <div class="hero">
+      <div>
+        <div class="eyebrow">Manual ilustrado de reparación</div>
+        <h1>Repara tu celular <em>paso a paso</em>, con dibujos claros</h1>
+        <p>Guías detalladas para pantalla, batería, puerto de carga, cámara, altavoz y daño por agua. Cada paso tiene su ilustración, advertencias y consejos de técnico.</p>
+        <div class="hero-stats">
+          <div><b class="mono" id="stat-guides">6</b><span>guías</span></div>
+          <div><b class="mono" id="stat-steps">0</b><span>pasos ilustrados</span></div>
+          <div><b class="mono">12</b><span>herramientas</span></div>
+        </div>
+      </div>
+      <div class="hero-art" id="hero-art"></div>
+    </div>
+
+    <section id="guias">
+      <div class="sec-head">
+        <div><div class="eyebrow">Elige la reparación</div><h2>Guías de reparación</h2></div>
+        <div class="chips" role="group" aria-label="Filtrar por dificultad">
+          <button class="chip" data-f="todas" aria-pressed="true">Todas</button>
+          <button class="chip" data-f="facil" aria-pressed="false">Fácil</button>
+          <button class="chip" data-f="media" aria-pressed="false">Media</button>
+          <button class="chip" data-f="dificil" aria-pressed="false">Difícil</button>
+        </div>
+      </div>
+      <div class="grid" id="guide-grid"></div>
+    </section>
+
+    <section id="diagnostico">
+      <div class="sec-head"><div><div class="eyebrow">¿Qué le pasa a tu teléfono?</div><h2>Diagnóstico rápido</h2></div></div>
+      <div class="diag">
+        <div class="symptoms" id="symptoms"></div>
+        <div class="diag-out" id="diag-out"></div>
+      </div>
+    </section>
+
+    <section id="herramientas">
+      <div class="sec-head"><div><div class="eyebrow">El kit básico</div><h2>Herramientas que vas a necesitar</h2></div></div>
+      <div class="tools" id="tools"></div>
+    </section>
+
+    <section id="seguridad">
+      <div class="sec-head"><div><div class="eyebrow">Antes de abrir</div><h2>Reglas de seguridad</h2></div></div>
+      <div class="safety" id="safety"></div>
+    </section>
+  </main>
+
+  <main id="guide" hidden></main>
+
+  <footer>Guía orientativa. Los pasos varían según marca y modelo: abrir el equipo puede anular la garantía. Si la batería está hinchada o el equipo huele a quemado, no lo abras y llévalo a un técnico.</footer>
+</div>
+
+<script>
+/* ========= Paleta de ilustración (colores vivos que leen sobre ambos fondos) ========= */
+const K={body:'#2a3346',edge:'#4a5873',scr:'#16233f',board:'#169b7d',boardDk:'#0f7560',chip:'#1d232d',gold:'#f5b82e',
+bat:'#ff7a45',batDk:'#d9542a',flex:'#f4a63a',red:'#ff4d6d',blue:'#3d8bff',sky:'#57c7ff',white:'#f7f9fc',steel:'#b4bfcd',
+steelDk:'#7d8a9c',heat:'#ff5a36',ok:'#22c55e',purple:'#8b5cf6',pink:'#f472b6',yellow:'#ffd43b'};
+let uid=0;
+const S=(inner,vb='0 0 360 240')=>`<svg viewBox="${vb}" xmlns="http://www.w3.org/2000/svg" role="img">${inner}</svg>`;
+const label=(x,y,t,c=K.white,bg='#13202b')=>{const w=t.length*6.6+16;return `<g><rect x="${x}" y="${y-13}" width="${w}" height="20" rx="10" fill="${bg}"/><text x="${x+8}" y="${y+1}" font-family="JetBrains Mono,monospace" font-size="11" font-weight="700" fill="${c}">${t}</text></g>`};
+const arrow=(x1,y1,x2,y2,c=K.heat,w=4)=>{const a=Math.atan2(y2-y1,x2-x1),h=11;
+ const p1=[x2-h*Math.cos(a-0.5),y2-h*Math.sin(a-0.5)],p2=[x2-h*Math.cos(a+0.5),y2-h*Math.sin(a+0.5)];
+ return `<g><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/><path d="M${x2} ${y2}L${p1}L${p2}Z" fill="${c}"/></g>`};
+const ring=(x,y,r,c=K.heat)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="${c}" stroke-width="3" class="pulse"/><circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="${c}" stroke-width="2.5" stroke-dasharray="5 4"/>`;
+const shadow=(cx,cy,rx)=>`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${rx*0.12}" fill="#0b1a2433"/>`;
+
+function wallpaper(x,y,w,h){const id='g'+(uid++);
+ return `<defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b5cf6"/><stop offset=".55" stop-color="#3db4ff"/><stop offset="1" stop-color="#2ee6b6"/></linearGradient></defs>
+ <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="url(#${id})"/>
+ <circle cx="${x+w*.75}" cy="${y+h*.28}" r="${w*.28}" fill="#ffffff22"/><circle cx="${x+w*.2}" cy="${y+h*.8}" r="${w*.35}" fill="#ffffff18"/>
+ ${[0,1,2,3].map(i=>`<rect x="${x+8+i*(w-16)/4+2}" y="${y+h-26}" width="${(w-16)/4-6}" height="${(w-16)/4-6}" rx="4" fill="#ffffff55"/>`).join('')}
+ <text x="${x+w/2}" y="${y+h*.24}" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="700" font-size="${w*.2}" fill="#fff">9:41</text>`}
+
+function phone(x,y,w,h,mode='on'){
+ let s=`${shadow(x+w/2,y+h+6,w*.55)}<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${w*.16}" fill="${K.body}" stroke="${K.edge}" stroke-width="3"/>`;
+ const sx=x+5,sy=y+5,sw=w-10,sh=h-10;
+ if(mode==='on'||mode==='check') s+=wallpaper(sx,sy,sw,sh);
+ else s+=`<rect x="${sx}" y="${sy}" width="${sw}" height="${sh}" rx="8" fill="${K.scr}"/><path d="M${sx+sw*.15} ${sy+8}L${sx+sw*.45} ${sy+sh*.5}" stroke="#ffffff14" stroke-width="10"/>`;
+ if(mode==='crack'){const cx=sx+sw*.62,cy=sy+sh*.38;s+=`<g stroke="#e8f4ff" stroke-width="1.4" fill="none" stroke-linecap="round">
+  <path d="M${cx} ${cy}l-20 -30l-6 -14M${cx} ${cy}l26 -18l8 -22M${cx} ${cy}l-30 18l-14 34M${cx} ${cy}l18 40l-4 30M${cx} ${cy}l34 8M${cx-12} ${cy-18}l-14 6M${cx+14} ${cy+24}l14 -2"/></g><circle cx="${cx}" cy="${cy}" r="5" fill="#e8f4ff"/>`}
+ if(mode==='check') s+=`<circle cx="${x+w/2}" cy="${y+h*.5}" r="${w*.22}" fill="${K.ok}"/><path d="M${x+w/2-w*.1} ${y+h*.5}l${w*.07} ${w*.07}l${w*.13} -${w*.14}" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+ s+=`<rect x="${x+w/2-w*.14}" y="${y+9}" width="${w*.28}" height="8" rx="4" fill="#0a0f18"/>`;
+ return s}
+
+function internals(x,y,w,h,hl){
+ let s=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${w*.16}" fill="#3a4559" stroke="${K.edge}" stroke-width="3"/>
+ <rect x="${x+6}" y="${y+6}" width="${w-12}" height="${h-12}" rx="${w*.12}" fill="#56627a"/>`;
+ // placa
+ const bx=x+10,by=y+10,bw=w-20,bh=h*.32;
+ s+=`<rect x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="8" fill="${K.board}"/>
+ <rect x="${bx+bw*.1}" y="${by+bh*.15}" width="${bw*.32}" height="${bh*.42}" rx="3" fill="${K.chip}"/>
+ <rect x="${bx+bw*.48}" y="${by+bh*.18}" width="${bw*.16}" height="${bh*.25}" rx="2" fill="${K.chip}"/>
+ <circle cx="${bx+bw*.8}" cy="${by+bh*.32}" r="${bw*.11}" fill="#111827" stroke="${K.steel}" stroke-width="3"/><circle cx="${bx+bw*.8}" cy="${by+bh*.32}" r="${bw*.05}" fill="${K.blue}"/>
+ <path d="M${bx+6} ${by+bh-8}h${bw*.5}" stroke="${K.gold}" stroke-width="1.5" stroke-dasharray="3 3"/>`;
+ // conectores
+ const c1=[bx+bw*.14,by+bh*.72],c2=[bx+bw*.48,by+bh*.66];
+ s+=`<rect x="${c1[0]}" y="${c1[1]}" width="${bw*.2}" height="8" rx="2" fill="${K.gold}"/><rect x="${c2[0]}" y="${c2[1]}" width="${bw*.2}" height="8" rx="2" fill="${K.gold}"/>`;
+ // batería
+ const tx=x+12,ty=y+h*.4,tw=w-24,th=h*.42;
+ s+=`<rect x="${tx}" y="${ty}" width="${tw}" height="${th}" rx="6" fill="${K.bat}"/><rect x="${tx}" y="${ty}" width="${tw}" height="${th*.22}" rx="6" fill="${K.batDk}"/>
+ <path d="M${tx+tw/2-5} ${ty+th*.45}l-8 14h8l-3 12l12 -17h-8l4 -9z" fill="#fff"/><text x="${tx+tw/2}" y="${ty+th*.9}" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="${Math.max(7,tw*.09)}" font-weight="700" fill="#fff">3.85V</text>`;
+ // altavoz y puerto
+ const gy=y+h-20;
+ s+=`${[0,1,2,3,4,5].map(i=>`<circle cx="${x+w*.25+i*5}" cy="${gy+6}" r="1.6" fill="#1b2230"/>`).join('')}
+ <rect x="${x+w*.55}" y="${gy+2}" width="${w*.2}" height="7" rx="3.5" fill="#1b2230"/>`;
+ if(hl==='bat')s+=ring(tx+tw/2,ty+th/2,Math.min(tw,th)*.55);
+ if(hl==='con')s+=ring(c1[0]+bw*.1,c1[1]+4,14);
+ if(hl==='cam')s+=ring(bx+bw*.8,by+bh*.32,bw*.16);
+ if(hl==='spk')s+=ring(x+w*.32,gy+6,16);
+ if(hl==='port')s+=ring(x+w*.65,gy+5,14);
+ return s}
+
+/* Herramientas */
+const screwdriver=(x,y,a=0,c=K.blue)=>`<g transform="translate(${x} ${y}) rotate(${a})">${''}
+ <rect x="-9" y="-70" width="18" height="44" rx="7" fill="${c}"/>${[0,1,2,3].map(i=>`<rect x="-6" y="${-64+i*9}" width="12" height="3" rx="1.5" fill="#ffffff55"/>`).join('')}
+ <rect x="-8" y="-74" width="16" height="6" rx="3" fill="#1f2937"/><rect x="-2" y="-26" width="4" height="24" fill="${K.steel}"/><path d="M-2 -2h4l-1 4h-2z" fill="${K.steelDk}"/></g>`;
+const pick=(x,y,a=0,c=K.purple)=>`<g transform="translate(${x} ${y}) rotate(${a})"><path d="M0 0C-16 -6 -26 -26 -22 -38C-16 -48 16 -48 22 -38C26 -26 16 -6 0 0Z" fill="${c}" opacity=".9"/><path d="M-12 -34h24" stroke="#ffffff66" stroke-width="3" stroke-linecap="round"/></g>`;
+const suction=(x,y)=>`<g transform="translate(${x} ${y})"><ellipse cx="0" cy="0" rx="26" ry="10" fill="#9be7ff" opacity=".85"/><ellipse cx="0" cy="-2" rx="18" ry="6" fill="#d7f6ff"/><rect x="-4" y="-34" width="8" height="30" fill="${K.steel}"/><circle cx="0" cy="-44" r="13" fill="none" stroke="${K.blue}" stroke-width="7"/></g>`;
+const heatgun=(x,y)=>`<g transform="translate(${x} ${y})"><path d="M0 0h60a14 14 0 0 1 14 14v8a14 14 0 0 1 -14 14h-60z" fill="${K.heat}"/><rect x="-26" y="8" width="28" height="18" rx="4" fill="#3a4456"/><rect x="36" y="34" width="22" height="46" rx="8" fill="#2a3346"/><circle cx="56" cy="18" r="5" fill="${K.yellow}"/></g>`;
+const waves=(x,y,c=K.heat)=>[0,1,2].map(i=>`<path class="wave ${i?'d'+(i+1):''}" d="M${x+i*16} ${y}q6 -8 0 -16q-6 -8 0 -16" stroke="${c}" stroke-width="3.5" fill="none" stroke-linecap="round"/>`).join('');
+const spudger=(x,y,a=0)=>`<g transform="translate(${x} ${y}) rotate(${a})"><rect x="-5" y="-90" width="10" height="84" rx="5" fill="#1f2937"/><path d="M-5 -8h10l-2 8h-6z" fill="#1f2937"/><rect x="-3" y="-80" width="2" height="40" fill="#ffffff33"/></g>`;
+const tweezers=(x,y,a=0)=>`<g transform="translate(${x} ${y}) rotate(${a})"><path d="M-6 -90L-1 0M6 -90L1 0" stroke="${K.steel}" stroke-width="5" stroke-linecap="round"/><path d="M-7 -90h14" stroke="${K.steelDk}" stroke-width="6" stroke-linecap="round"/></g>`;
+const brush=(x,y,a=0)=>`<g transform="translate(${x} ${y}) rotate(${a})"><rect x="-5" y="-96" width="10" height="66" rx="5" fill="${K.pink}"/><rect x="-7" y="-32" width="14" height="10" fill="${K.steel}"/>${[-5,-2,1,4].map(i=>`<line x1="${i}" y1="-22" x2="${i*1.3}" y2="0" stroke="#fde68a" stroke-width="2.4"/>`).join('')}</g>`;
+const bottle=(x,y)=>`<g transform="translate(${x} ${y})"><rect x="-8" y="-82" width="16" height="12" rx="3" fill="${K.blue}"/><path d="M-20 -70h40v62a8 8 0 0 1 -8 8h-24a8 8 0 0 1 -8 -8z" fill="#e8f3ff" stroke="#9cc3ea" stroke-width="2"/><rect x="-16" y="-50" width="32" height="28" rx="3" fill="${K.blue}"/><text x="0" y="-38" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8" font-weight="700" fill="#fff">IPA</text><text x="0" y="-27" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8" font-weight="700" fill="#fff">99%</text></g>`;
+const toothpick=(x,y,a=0)=>`<g transform="translate(${x} ${y}) rotate(${a})"><path d="M-3 -100h6v92l-3 8l-3 -8z" fill="#e7b77a"/></g>`;
+const aircan=(x,y)=>`<g transform="translate(${x} ${y})"><rect x="-18" y="-80" width="36" height="80" rx="8" fill="${K.sky}"/><rect x="-12" y="-94" width="24" height="16" rx="4" fill="${K.steel}"/><rect x="10" y="-90" width="44" height="5" rx="2.5" fill="#e11d48"/><rect x="-18" y="-56" width="36" height="20" fill="#ffffff55"/><text x="0" y="-42" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" font-weight="700" fill="#0b3a55">AIRE</text></g>`;
+const flashlight=(x,y,a=0)=>`<g transform="translate(${x} ${y}) rotate(${a})"><path d="M0 -10L-110 -48V28L0 10z" fill="#fff6b0" opacity=".55"/><rect x="0" y="-12" width="22" height="24" rx="4" fill="#475569"/><rect x="20" y="-8" width="60" height="16" rx="6" fill="#1f2937"/><rect x="40" y="-5" width="10" height="10" rx="2" fill="${K.yellow}"/></g>`;
+const multimeter=(x,y)=>`<g transform="translate(${x} ${y})"><rect x="-34" y="-60" width="68" height="104" rx="12" fill="${K.yellow}"/><rect x="-26" y="-52" width="52" height="26" rx="4" fill="#cfe8c6"/><text x="0" y="-33" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="13" font-weight="700" fill="#1f2937">3.82</text><circle cx="0" cy="4" r="16" fill="#1f2937"/><path d="M0 4l8 -10" stroke="${K.yellow}" stroke-width="3"/><circle cx="-14" cy="32" r="5" fill="${K.red}"/><circle cx="14" cy="32" r="5" fill="#111"/></g>`;
+const screw=(x,y,r=5)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${K.steel}" stroke="${K.steelDk}" stroke-width="1.5"/><path d="M${x-r*.5} ${y}h${r}M${x} ${y-r*.5}v${r}" stroke="${K.steelDk}" stroke-width="1.4"/>`;
+const battery=(x,y,w,h,swollen=false)=>{
+ if(swollen) return `<path d="M${x} ${y+8}Q${x+w/2} ${y-22} ${x+w} ${y+8}V${y+h-8}Q${x+w/2} ${y+h+22} ${x} ${y+h-8}Z" fill="${K.bat}" stroke="${K.batDk}" stroke-width="3"/><text x="${x+w/2}" y="${y+h/2+6}" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="20" fill="#fff">Li-ion</text>`;
+ return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="${K.bat}"/><rect x="${x}" y="${y}" width="${w}" height="${h*.2}" rx="8" fill="${K.batDk}"/><path d="M${x+w/2-6} ${y+h*.4}l-10 18h10l-4 15l15 -21h-10l5 -12z" fill="#fff"/><text x="${x+w/2}" y="${y+h*.88}" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="${w<100?8:11}" font-weight="700" fill="#fff">${w<100?'3.85V':'3.85V · 3200mAh'}</text>`};
+
+/* ========= Escenas ========= */
+const SC={
+ hero:()=>S(`${phone(30,30,92,180,'crack')}
+  <g transform="translate(150 22)">${internals(0,0,100,196,null)}</g>
+  <g transform="translate(270 40)">${battery(0,0,62,108)}<rect x="22" y="-14" width="18" height="16" rx="2" fill="${K.flex}"/></g>
+  ${screwdriver(300,214,-28)}${pick(120,224,-30)}
+  ${label(18,22,'PANTALLA')}${label(150,14,'INTERIOR')}${label(262,32,'BATERÍA')}`,'0 0 360 250'),
+ apagar:()=>S(`${phone(126,26,108,196,'off')}
+  <rect x="234" y="70" width="6" height="30" rx="3" fill="${K.heat}"/>${ring(240,85,16)}${arrow(290,85,252,85)}
+  <circle cx="180" cy="110" r="22" fill="none" stroke="${K.sky}" stroke-width="4"/><path d="M180 92v18" stroke="${K.sky}" stroke-width="4" stroke-linecap="round"/>
+  <g transform="translate(152 150)"><rect width="50" height="22" rx="5" fill="none" stroke="${K.white}" stroke-width="2.5"/><rect x="50" y="7" width="4" height="8" rx="1" fill="${K.white}"/><rect x="3" y="3" width="11" height="16" rx="2" fill="${K.yellow}"/></g>
+  ${label(144,198,'< 25 %',K.yellow)}${label(258,60,'MANTENER 3 s')}`),
+ tornillos:()=>S(`<rect x="30" y="80" width="300" height="80" rx="26" fill="${K.body}" stroke="${K.edge}" stroke-width="3"/>
+  <rect x="152" y="112" width="56" height="16" rx="8" fill="#0d121b"/>${[0,1,2,3,4,5].map(i=>`<circle cx="${70+i*10}" cy="120" r="3" fill="#0d121b"/><circle cx="${250+i*10}" cy="120" r="3" fill="#0d121b"/>`).join('')}
+  ${screw(126,120,7)}${screw(234,120,7)}${ring(234,120,14)}
+  ${screwdriver(234,112,0)}
+  <g transform="translate(40 190)"><rect width="110" height="34" rx="8" fill="#ffffff" stroke="#c9d6e2" stroke-width="2"/>${[0,1,2,3].map(i=>`<rect x="${8+i*25}" y="7" width="20" height="20" rx="4" fill="#e5edf4"/>`).join('')}${screw(18,17,4)}</g>
+  ${label(40,180,'ORDENA LOS TORNILLOS')}${label(252,62,'PENTALOBE P2',K.sky)}`),
+ calor:()=>S(`${phone(60,30,100,190,'crack')}
+  <g transform="translate(206 92)">${heatgun(0,0)}</g>${waves(170,130)}
+  <rect x="64" y="34" width="92" height="182" rx="16" fill="none" stroke="${K.heat}" stroke-width="5" opacity=".55" stroke-dasharray="10 8"/>
+  ${label(214,74,'≈ 80 °C · 90 s',K.yellow)}${label(54,232,'CALIENTA LOS BORDES')}`,'0 0 360 245'),
+ ventosa:()=>S(`${phone(110,40,110,190,'crack')}
+  ${suction(165,190)}${pick(222,200,-115)}${arrow(165,120,165,82,K.ok)}
+  ${ring(220,196,12)}${label(234,172,'MÁX. 3 mm',K.yellow)}${label(80,30,'TIRA SUAVE Y CONSTANTE')}`),
+ abrir:()=>S(`<g>${internals(40,30,108,190,'con')}</g>
+  <g><rect x="214" y="30" width="108" height="190" rx="18" fill="#1c2536" stroke="${K.edge}" stroke-width="3"/><rect x="224" y="42" width="88" height="166" rx="10" fill="#2a3346"/>
+  <path d="M228 60h80M228 76h80" stroke="#ffffff10" stroke-width="10"/><rect x="236" y="160" width="20" height="8" rx="2" fill="${K.gold}"/></g>
+  <path d="M86 96 C 140 70, 190 70, 246 164" stroke="${K.flex}" stroke-width="9" fill="none" stroke-linecap="round" opacity=".9"/>
+  <path d="M150 34 C 180 0, 200 0, 212 34" stroke="${K.heat}" stroke-width="4" fill="none" stroke-dasharray="7 6"/>${arrow(205,20,213,34)}
+  ${label(160,232,'ABRE COMO UN LIBRO',K.white)}${label(224,26,'CABLE FLEX',K.flex)}`,'0 0 360 245'),
+ desconectar:()=>S(`<rect x="30" y="40" width="300" height="160" rx="18" fill="${K.board}"/><rect x="50" y="60" width="90" height="56" rx="5" fill="${K.chip}"/><rect x="158" y="66" width="50" height="34" rx="4" fill="${K.chip}"/>
+  <path d="M40 186h280" stroke="${K.gold}" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <rect x="70" y="142" width="70" height="22" rx="4" fill="${K.gold}"/><rect x="70" y="160" width="70" height="40" fill="${K.flex}"/>
+  <g class="nudge" style="--ny:-8px"><rect x="210" y="132" width="76" height="20" rx="4" fill="${K.gold}"/><rect x="216" y="152" width="64" height="48" fill="${K.flex}" opacity=".9"/></g>
+  ${spudger(196,148,58)}${ring(105,153,24,K.red)}
+  ${label(52,134,'1 · BATERÍA',K.white,K.red)}${label(216,124,'2 · PANTALLA')}`),
+ probar:()=>S(`${internals(36,36,100,180,null)}${phone(210,30,110,196,'on')}
+  <path d="M86 110 C 130 140, 170 150, 230 186" stroke="${K.flex}" stroke-width="9" fill="none" stroke-linecap="round"/>
+  <circle cx="300" cy="44" r="20" fill="${K.ok}"/><path d="M290 44l7 7l13 -14" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  ${label(30,232,'PRUEBA TÁCTIL, BRILLO Y FACE ID ANTES DE PEGAR')}`,'0 0 360 245'),
+ adhesivo:()=>S(`<rect x="110" y="30" width="140" height="190" rx="22" fill="#3a4559" stroke="${K.edge}" stroke-width="3"/>
+  <rect x="120" y="40" width="120" height="170" rx="14" fill="none" stroke="${K.white}" stroke-width="8" stroke-dasharray="14 6" opacity=".9"/>
+  ${arrow(60,124,104,124,K.ok)}${arrow(300,124,256,124,K.ok)}${arrow(180,10,180,34,K.ok)}
+  ${tweezers(268,230,-30)}
+  ${label(20,232,'ADHESIVO NUEVO + PRESIONA 5 MIN')}${label(10,100,'LIMPIA CON IPA',K.sky)}`,'0 0 360 245'),
+ bat_tiras:()=>S(`${battery(70,60,170,120)}
+  <path d="M120 180 C 140 196, 170 206, 300 214" stroke="#f2f5f8" stroke-width="16" fill="none" stroke-linecap="round"/>
+  <path d="M190 180 C 220 196, 250 202, 310 196" stroke="#f2f5f8" stroke-width="16" fill="none" stroke-linecap="round" opacity=".85"/>
+  ${arrow(300,214,340,220,K.ok)}
+  <path d="M250 214 A 40 40 0 0 1 256 196" stroke="${K.yellow}" stroke-width="3" fill="none"/>
+  ${label(220,180,'ÁNGULO BAJO',K.yellow)}${label(60,44,'TIRA LENTO, SIN DOBLAR LA BATERÍA')}`,'0 0 360 240'),
+ bat_hinchada:()=>S(`${battery(90,70,150,110,true)}
+  <path d="M290 60l34 60h-68z" fill="${K.yellow}" stroke="#7c4a03" stroke-width="3" stroke-linejoin="round"/><path d="M290 80v20" stroke="#7c4a03" stroke-width="5" stroke-linecap="round"/><circle cx="290" cy="110" r="3.4" fill="#7c4a03"/>
+  <path d="M54 50l28 28M82 50l-28 28" stroke="${K.red}" stroke-width="6" stroke-linecap="round"/>${spudger(70,150,20)}
+  ${label(40,222,'NO PERFORAR · NO PRESIONAR · NO CARGAR',K.white,K.red)}`),
+ bat_nueva:()=>S(`${internals(120,26,120,200,'bat')}
+  ${arrow(60,140,112,140,K.ok)}${label(16,118,'CONECTA',K.ok)}${label(250,60,'NUEVA ✓',K.white,'#15803d')}`),
+ calibrar:()=>S(`<g transform="translate(60 80)"><rect width="200" height="84" rx="14" fill="none" stroke="#94a3b8" stroke-width="6"/><rect x="200" y="26" width="14" height="32" rx="4" fill="#94a3b8"/>
+  <rect x="10" y="10" width="180" height="64" rx="8" fill="${K.ok}"/><rect x="10" y="10" width="60" height="64" rx="8" fill="${K.yellow}"/><rect x="10" y="10" width="22" height="64" rx="8" fill="${K.red}"/>
+  <path d="M106 18l-20 30h16l-6 22l26 -34h-16l8 -18z" fill="#fff"/></g>
+  ${label(56,60,'0 %',K.red)}${label(250,60,'100 %',K.ok)}${label(70,200,'UN CICLO COMPLETO DE CARGA')}`),
+ puerto_ver:()=>S(`<rect x="20" y="70" width="320" height="110" rx="40" fill="${K.body}" stroke="${K.edge}" stroke-width="3"/>
+  <rect x="110" y="104" width="140" height="42" rx="21" fill="#0b1019"/><rect x="138" y="118" width="84" height="14" rx="4" fill="#1d2a3d"/>
+  ${[0,1,2,3,4,5,6].map(i=>`<rect x="${142+i*11}" y="121" width="5" height="8" rx="1" fill="${K.gold}"/>`).join('')}
+  <path d="M120 136c10 -6 18 4 28 -2s14 6 24 0s16 4 22 -2" stroke="#9aa4b2" stroke-width="5" fill="none" stroke-linecap="round" opacity=".9"/>
+  ${flashlight(250,40,25)}${ring(180,130,40,K.yellow)}${label(110,206,'PELUSA COMPACTADA',K.yellow)}`),
+ puerto_limpiar:()=>S(`<rect x="20" y="90" width="320" height="110" rx="40" fill="${K.body}" stroke="${K.edge}" stroke-width="3"/>
+  <rect x="110" y="124" width="140" height="42" rx="21" fill="#0b1019"/><rect x="138" y="138" width="84" height="14" rx="4" fill="#1d2a3d"/>
+  ${[0,1,2,3,4,5,6].map(i=>`<rect x="${142+i*11}" y="141" width="5" height="8" rx="1" fill="${K.gold}"/>`).join('')}
+  <g class="nudge" style="--nx:10px;--ny:0px">${toothpick(130,158,-70)}</g>
+  <path d="M60 60c8 -6 14 2 20 -3s12 4 18 -1" stroke="#9aa4b2" stroke-width="5" fill="none" stroke-linecap="round"/>${arrow(110,100,90,72,K.ok)}
+  ${label(20,232,'MADERA O PLÁSTICO · NUNCA METAL',K.white)}`,'0 0 360 245'),
+ puerto_aire:()=>S(`<rect x="20" y="120" width="230" height="90" rx="36" fill="${K.body}" stroke="${K.edge}" stroke-width="3"/>
+  <rect x="90" y="148" width="110" height="34" rx="17" fill="#0b1019"/>
+  ${aircan(290,200)}${[0,1,2].map(i=>`<path d="M${330-i*6} ${108+i*2} Q ${260} ${100+i*10}, ${206} ${150+i*6}" stroke="#bfe9ff" stroke-width="3" fill="none" stroke-dasharray="6 6" class="wave ${i?'d'+(i+1):''}"/>`).join('')}
+  ${bottle(56,96)}${label(20,232,'RÁFAGAS CORTAS · LATA DERECHA',K.white)}`,'0 0 360 245'),
+ camara:()=>S(`<rect x="30" y="40" width="300" height="170" rx="18" fill="${K.board}"/>
+  <rect x="60" y="70" width="90" height="70" rx="6" fill="${K.steel}" opacity=".9"/><text x="105" y="110" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" font-weight="700" fill="#334155">ESCUDO</text>
+  <g class="nudge" style="--ny:-10px"><rect x="200" y="60" width="90" height="90" rx="12" fill="#1f2937"/><circle cx="245" cy="105" r="30" fill="#0b0f17" stroke="${K.steel}" stroke-width="5"/><circle cx="245" cy="105" r="14" fill="#1e3a8a"/><circle cx="238" cy="98" r="5" fill="#93c5fd"/></g>
+  <rect x="226" y="150" width="38" height="44" fill="${K.flex}"/><rect x="222" y="186" width="46" height="14" rx="3" fill="${K.gold}"/>
+  ${tweezers(320,150,40)}${label(40,32,'NO TOQUES EL LENTE',K.yellow)}${label(160,226,'SUJETA POR LOS BORDES')}`,'0 0 360 240'),
+ altavoz:()=>S(`<rect x="20" y="80" width="320" height="100" rx="40" fill="${K.body}" stroke="${K.edge}" stroke-width="3"/>
+  ${[0,1,2,3,4,5,6,7,8].map(i=>`<circle cx="${60+i*12}" cy="130" r="4" fill="#0b1019"/>`).join('')}
+  ${[0,1,2,3,4].map(i=>`<circle cx="${64+i*20}" cy="${130+(i%2?2:-2)}" r="2" fill="#a3a3a3"/>`).join('')}
+  <g class="nudge" style="--nx:14px;--ny:0px">${brush(110,124,-60)}</g>
+  <path d="M250 110q16 20 0 40M266 100q26 30 0 60M282 90q36 40 0 80" stroke="${K.sky}" stroke-width="4" fill="none" stroke-linecap="round"/>
+  ${label(40,214,'CEPILLO SUAVE Y SECO',K.white)}`,'0 0 360 240'),
+ agua:()=>S(`${phone(60,30,100,190,'off')}
+  ${[[50,40],[170,60],[150,150],[40,170],[176,200]].map(([x,y])=>`<path d="M${x} ${y}q8 12 0 18q-8 -6 0 -18z" fill="${K.sky}"/>`).join('')}
+  <g transform="translate(200 110)"><rect width="110" height="16" rx="5" fill="${K.steel}"/><rect x="10" y="3" width="30" height="10" rx="2" fill="${K.gold}"/>${arrow(116,8,150,8,K.ok)}</g>
+  <g transform="translate(230 170)"><path d="M0 0h70a35 30 0 0 1 -70 0z" fill="#e5e7eb"/>${[0,1,2,3,4].map(i=>`<ellipse cx="${12+i*11}" cy="-2" rx="5" ry="3" fill="#fff"/>`).join('')}<path d="M-6 -20L76 34M76 -20L-6 34" stroke="${K.red}" stroke-width="6" stroke-linecap="round"/></g>
+  ${label(196,96,'SACA LA SIM',K.ok)}${label(200,232,'ARROZ NO',K.white,K.red)}`,'0 0 360 245'),
+ agua_limpiar:()=>S(`<rect x="30" y="40" width="240" height="160" rx="18" fill="${K.board}"/><rect x="60" y="70" width="80" height="50" rx="5" fill="${K.chip}"/><rect x="160" y="74" width="60" height="36" rx="4" fill="${K.chip}"/>
+  ${[[150,140],[170,150],[90,150],[200,130],[110,170]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="${7+(x%5)}" fill="#cfe7a3" opacity=".9"/><circle cx="${x+3}" cy="${y-2}" r="3" fill="#7fb069"/>`).join('')}
+  ${brush(240,190,-40)}${bottle(310,210)}${ring(160,150,26,K.yellow)}
+  ${label(30,232,'CORROSIÓN: CEPILLA CON IPA 99 %',K.white)}`,'0 0 360 245'),
+ boton:()=>S(`${phone(110,30,110,196,'on')}
+  <rect x="220" y="80" width="7" height="40" rx="3" fill="${K.heat}"/>${ring(224,100,18)}
+  <rect x="103" y="70" width="7" height="26" rx="3" fill="${K.edge}"/><rect x="103" y="104" width="7" height="26" rx="3" fill="${K.edge}"/>
+  ${bottle(300,210)}${arrow(290,120,240,104,K.sky)}${label(30,40,'PULSA 20 VECES',K.white)}`),
+ multimetro:()=>S(`${multimeter(90,140)}${battery(170,70,150,100)}
+  <path d="M76 172 C 80 220, 160 230, 200 168" stroke="${K.red}" stroke-width="4" fill="none"/><path d="M104 172 C 110 210, 260 230, 290 168" stroke="#111827" stroke-width="4" fill="none"/>
+  ${label(170,58,'SANA: 3.7 – 4.2 V',K.ok)}`),
+};
+
+/* ========= Contenido ========= */
+const GUIDES=[
+ {id:'pantalla',title:'Cambio de pantalla',dif:'media',time:'45–90 min',art:'calor',
+  desc:'Para vidrio roto, manchas, líneas o táctil que no responde.',
+  tools:['Destornillador pentalobe P2 / Phillips #000','Pistola de calor o secador','Ventosa','Púas plásticas','Espátula de nylon (spudger)','Pinzas','Adhesivo de pantalla nuevo','Alcohol isopropílico 99 %'],
+  steps:[
+   {sc:'apagar',t:'Apaga y descarga la batería',d:'Descarga la batería por debajo del 25 % y apaga el teléfono por completo. Una batería con poca carga es mucho menos peligrosa si se perfora por accidente.',warn:'Si la pantalla está muy rota, cúbrela con cinta de embalar para que la ventosa agarre y no caigan vidrios.'},
+   {sc:'tornillos',t:'Quita los tornillos inferiores',d:'En iPhone hay dos tornillos pentalobe a los lados del puerto de carga. En la mayoría de Android no hay tornillos externos: se abren desde la tapa trasera.',tip:'Usa una bandeja magnética o un papel con dibujos para colocar cada tornillo en su lugar. Los tornillos tienen largos distintos.'},
+   {sc:'calor',t:'Calienta los bordes',d:'Aplica calor alrededor del marco unos 90 segundos, moviendo la pistola sin parar. La meta es unos 80 °C: debe estar caliente al tacto pero sin quemar.',warn:'No te quedes en un punto fijo. El exceso de calor daña la pantalla OLED y la batería.'},
+   {sc:'ventosa',t:'Levanta con ventosa y púa',d:'Coloca la ventosa cerca del borde inferior y tira con fuerza suave y constante. Cuando se abra una ranura, mete una púa plástica.',warn:'No metas la púa más de 3 mm: debajo pasan los cables flex de la pantalla.'},
+   {sc:'abrir',t:'Corta el adhesivo y abre como libro',d:'Desliza la púa por los bordes para cortar el adhesivo. Abre la pantalla hacia el lado de los cables, como un libro, y apóyala sobre algo para no estirar los flex.',list:['Lado inferior','Lado izquierdo','Esquina superior (con cuidado, hay clips)','No abras más de 90°']},
+   {sc:'desconectar',t:'Desconecta la batería primero',d:'Quita la placa metálica que cubre los conectores. Levanta el conector de batería con la espátula de nylon y después los de la pantalla.',warn:'Siempre la batería primero. Conectar o desconectar la pantalla con corriente puede quemar la placa.'},
+   {sc:'probar',t:'Prueba la pantalla nueva',d:'Conecta la pantalla nueva, luego la batería, y enciende sin pegar nada. Revisa:',list:['Táctil en todas las esquinas','Brillo y colores','Sensor de proximidad y cámara frontal','Face ID o huella si aplica'],tip:'Si algo falla, desconecta la batería antes de volver a tocar los conectores.'},
+   {sc:'adhesivo',t:'Pega y cierra',d:'Limpia el adhesivo viejo con alcohol isopropílico. Coloca el adhesivo nuevo, reconecta todo, cierra la pantalla y presiona los bordes unos 5 minutos. Vuelve a poner los tornillos.',tip:'Unas pinzas de ropa o gomas elásticas sirven para mantener presión mientras seca.'}
+  ]},
+ {id:'bateria',title:'Cambio de batería',dif:'media',time:'30–60 min',art:'bat_tiras',
+  desc:'Si dura poco, se apaga sola o la salud está por debajo del 80 %.',
+  tools:['Destornillador de precisión','Pistola de calor','Púas plásticas','Espátula de nylon','Alcohol isopropílico 99 %','Batería nueva compatible','Adhesivo de batería'],
+  steps:[
+   {sc:'bat_hinchada',t:'Revisa si está hinchada',d:'Mira si la pantalla o la tapa están levantadas. Una batería hinchada tiene gas dentro y puede incendiarse si se perfora.',warn:'Si está hinchada no la presiones ni la cargues. Trabaja en un lugar ventilado, lejos de cosas inflamables, o llévala a un técnico.'},
+   {sc:'apagar',t:'Descarga y apaga',d:'Deja la batería por debajo del 25 % y apaga el teléfono.'},
+   {sc:'abrir',t:'Abre el teléfono',d:'Sigue los pasos de apertura de la guía de pantalla (iPhone) o calienta y levanta la tapa trasera (la mayoría de Android).'},
+   {sc:'desconectar',t:'Desconecta el conector',d:'Retira la placa protectora y levanta el conector de la batería con la espátula de nylon, nunca con metal.'},
+   {sc:'bat_tiras',t:'Tira de las cintas adhesivas',d:'Muchas baterías usan cintas elásticas. Tira despacio y con ángulo bajo, casi paralelo al teléfono, para que la cinta se estire y se suelte.',tip:'Si una cinta se rompe, pon unas gotas de alcohol isopropílico debajo de la batería y espera un minuto. Empuja con una tarjeta plástica, nunca hagas palanca con metal.'},
+   {sc:'multimetro',t:'Comprueba la batería nueva',d:'Con un multímetro, mide el voltaje: una batería nueva suele estar entre 3.7 y 4.2 V. Si marca mucho menos, puede estar defectuosa.'},
+   {sc:'bat_nueva',t:'Instala y conecta',d:'Coloca adhesivo nuevo, asienta la batería, conecta el flex y presiona el conector hasta que haga clic suave. Cierra el teléfono.'},
+   {sc:'calibrar',t:'Haz un ciclo de carga',d:'Usa el teléfono hasta que se apague solo y luego cárgalo hasta 100 % sin interrumpir. Así el sistema mide bien la nueva capacidad.'}
+  ]},
+ {id:'puerto',title:'Puerto de carga',dif:'facil',time:'10–20 min',art:'puerto_ver',
+  desc:'Si el cable queda flojo, carga a ratos o no carga.',
+  tools:['Linterna','Palillo de madera o plástico','Aire comprimido','Alcohol isopropílico 99 %','Cable y cargador que sepas que funcionan'],
+  steps:[
+   {sc:'apagar',t:'Apaga el teléfono',d:'Apágalo y desconecta el cable. Nunca limpies el puerto con el teléfono encendido o cargando.'},
+   {sc:'puerto_ver',t:'Inspecciona con luz',d:'Ilumina el puerto en ángulo. Lo más común es una capa de pelusa del bolsillo pegada al fondo, que no deja que el cable entre completo.'},
+   {sc:'puerto_limpiar',t:'Saca la pelusa',d:'Con un palillo de madera o plástico, raspa el fondo con suavidad y saca la pelusa hacia afuera. Pasa por los lados, no por los pines del centro.',warn:'Nunca uses agujas, clips ni nada de metal: puedes hacer cortocircuito o doblar los pines.'},
+   {sc:'puerto_aire',t:'Sopla y limpia',d:'Da ráfagas cortas de aire comprimido con la lata derecha. Si hay suciedad pegada, humedece apenas el palillo con alcohol isopropílico 99 % y deja secar 10 minutos.'},
+   {sc:'probar',t:'Prueba con otro cable',d:'Conecta un cable y cargador que sepas que funcionan. Si el cable ya entra firme y carga, listo. Si sigue fallando, el puerto o su placa necesitan cambio.',tip:'En muchos Android el puerto va en una placa pequeña aparte, fácil de cambiar. En iPhone viene en un flex junto al micrófono y altavoz.'}
+  ]},
+ {id:'camara',title:'Cámara trasera',dif:'dificil',time:'40–70 min',art:'camara',
+  desc:'Fotos borrosas, cámara negra o que no enfoca.',
+  tools:['Destornillador de precisión','Pinzas antiestáticas','Espátula de nylon','Paño de microfibra','Módulo de cámara nuevo'],
+  steps:[
+   {sc:'apagar',t:'Descarta el problema de software',d:'Reinicia el teléfono, limpia el lente por fuera y prueba otra app de cámara. Si ves una mancha que no se va, puede ser el vidrio del lente, no la cámara.'},
+   {sc:'abrir',t:'Abre el equipo',d:'Abre según tu modelo y desconecta la batería antes de tocar cualquier otro conector.',warn:'Batería siempre primero.'},
+   {sc:'camara',t:'Quita el escudo y desconecta',d:'Retira los tornillos del escudo metálico. Levanta el conector de la cámara con la espátula y saca el módulo sujetándolo por los bordes con las pinzas.',warn:'No toques el lente ni el sensor con los dedos. La grasa de la piel deja manchas difíciles de quitar.'},
+   {sc:'desconectar',t:'Coloca la cámara nueva',d:'Alinea el conector y presiona con la yema del dedo hasta sentir un clic suave. Vuelve a poner el escudo.'},
+   {sc:'probar',t:'Prueba antes de cerrar',d:'Conecta la batería y revisa:',list:['Enfoque cercano y lejano','Cambio entre lentes (gran angular, zoom)','Flash y video','Estabilizador (sin zumbidos)']}
+  ]},
+ {id:'altavoz',title:'Altavoz sin sonido',dif:'facil',time:'10–30 min',art:'altavoz',
+  desc:'Sonido bajo, distorsionado o nada en llamadas.',
+  tools:['Cepillo de dientes suave','Cinta adhesiva','Palillo de madera','Alcohol isopropílico 99 %'],
+  steps:[
+   {sc:'boton',t:'Revisa los ajustes',d:'Antes de abrir nada, revisa lo sencillo:',list:['Modo silencio o No molestar','Volumen de multimedia y de llamada','Que no esté conectado a Bluetooth','Reinicia el teléfono']},
+   {sc:'altavoz',t:'Cepilla la rejilla',d:'Con un cepillo de dientes suave y seco, cepilla la rejilla en círculos. La suciedad suele tapar los orificios.'},
+   {sc:'puerto_aire',t:'Saca polvo con cinta',d:'Presiona un trozo de cinta adhesiva sobre la rejilla y despégalo. Repite: así sale el polvo metálico que el cepillo no saca.',warn:'No soples aire comprimido directo y cerca: puede romper la membrana del altavoz.'},
+   {sc:'abrir',t:'Si sigue igual, cambia el módulo',d:'Si el sonido sigue roto, el altavoz está dañado. Abre el teléfono, desconecta la batería y cambia el módulo del altavoz inferior.'}
+  ]},
+ {id:'agua',title:'Daño por agua',dif:'dificil',time:'1–48 h',art:'agua',
+  desc:'Qué hacer en los primeros minutos y cómo limpiar la corrosión.',
+  tools:['Paño seco','Sacatarjetas SIM','Destornillador de precisión','Cepillo suave','Alcohol isopropílico 99 %'],
+  steps:[
+   {sc:'apagar',t:'Apágalo de inmediato',d:'Sácalo del agua y apágalo. No lo cargues ni pruebes si funciona: con agua dentro, la corriente provoca cortocircuitos y corrosión.',warn:'No lo conectes al cargador hasta que esté completamente seco.'},
+   {sc:'agua',t:'Seca por fuera y saca la SIM',d:'Sécalo con un paño, retira la funda y la bandeja SIM. Ponlo con el puerto hacia abajo y da golpecitos suaves en la mano para que salga el agua.',tip:'No uses arroz: no absorbe la humedad interna y deja polvo y almidón en el puerto. Mejor un lugar seco y ventilado.'},
+   {sc:'abrir',t:'Abre y desconecta la batería',d:'Si tienes experiencia, abre el teléfono y desconecta la batería cuanto antes para cortar la corriente.'},
+   {sc:'agua_limpiar',t:'Limpia la corrosión',d:'Busca manchas blancas o verdes en la placa. Cepíllalas con alcohol isopropílico 99 %, que desplaza el agua y se evapora sin dejar residuos.',warn:'Si fue agua salada o refresco, limpia cuanto antes: la sal y el azúcar corroen mucho más rápido.'},
+   {sc:'probar',t:'Deja secar y prueba',d:'Deja secar al menos 24 horas, abierto, en un lugar ventilado. Luego conecta la batería y prueba cada función: pantalla, cámara, altavoz, carga y micrófono.'}
+  ]}
+];
+const TOOLS=[
+ ['Destornilladores','Pentalobe P2, Phillips #000 y Tri-wing Y000.',()=>S(`${screwdriver(110,200,-8)}${screwdriver(180,200,0,K.heat)}${screwdriver(250,200,8,K.ok)}`,'60 100 240 120')],
+ ['Pistola de calor','Ablanda el adhesivo. Un secador de pelo también sirve.',()=>S(`<g transform="translate(120 90)">${heatgun(0,0)}</g>${waves(60,150)}`,'40 70 220 120')],
+ ['Ventosa','Levanta la pantalla para meter la púa.',()=>S(`${suction(180,170)}`,'120 100 120 90')],
+ ['Púas plásticas','Cortan el adhesivo sin rayar.',()=>S(`${pick(130,190,-10)}${pick(190,180,8,K.pink)}${pick(250,190,20,K.sky)}`,'90 120 200 90')],
+ ['Espátula de nylon','Para desconectar conectores sin cortocircuito.',()=>S(`${spudger(150,210,20)}${spudger(210,210,-10)}`,'100 100 160 120')],
+ ['Pinzas antiestáticas','Para piezas pequeñas y cables flex.',()=>S(`${tweezers(180,210,15)}`,'120 110 120 110')],
+ ['Alcohol isopropílico 99 %','Limpia adhesivo y corrosión, se evapora rápido.',()=>S(`${bottle(180,205)}`,'130 115 100 95')],
+ ['Multímetro','Mide voltaje de batería y continuidad.',()=>S(`${multimeter(180,135)}`,'120 70 120 115')],
+ ['Cepillo suave','Limpia rejillas y placas.',()=>S(`${brush(180,210,20)}`,'120 105 120 115')],
+ ['Aire comprimido','Saca polvo en ráfagas cortas.',()=>S(`${aircan(160,210)}`,'115 105 130 110')],
+ ['Linterna','Para inspeccionar puertos y daños.',()=>S(`${flashlight(150,120,0)}`,'30 60 210 100')],
+ ['Bandeja de tornillos','Que ningún tornillo vuelva al lugar equivocado.',()=>S(`<g transform="translate(70 90)"><rect width="220" height="70" rx="12" fill="#fff" stroke="#c9d6e2" stroke-width="3"/>${[0,1,2,3].map(i=>`<rect x="${12+i*52}" y="12" width="44" height="46" rx="8" fill="#e5edf4"/>`).join('')}${screw(34,35,6)}${screw(86,35,6)}${screw(138,35,5)}</g>`,'60 75 240 100')]
+];
+const SAFETY=[
+ ['Batería por debajo de 25 %','Si la perforas por accidente, con poca carga hay mucho menos riesgo de incendio.'],
+ ['Desconecta la batería primero','Antes de tocar cualquier otro conector. Y reconéctala al final.'],
+ ['Nada de metal cerca de la placa','Usa espátulas de nylon y púas plásticas para hacer palanca.'],
+ ['Calor con moderación','Mueve siempre la pistola. Unos 80 °C bastan para el adhesivo.'],
+ ['Nunca perfores una batería','Si está hinchada, no la presiones ni la cargues.'],
+ ['Trabaja ordenado','Bandeja de tornillos, buena luz y superficie limpia y antiestática.']
+];
+const SYMPTOMS=[
+ {t:'La pantalla está rota o con líneas',c:[['Pantalla dañada',90],['Conector de pantalla flojo',10]],g:'pantalla'},
+ {t:'La batería dura muy poco',c:[['Batería gastada',70],['Apps en segundo plano',20],['Software',10]],g:'bateria'},
+ {t:'No carga o carga a ratos',c:[['Pelusa en el puerto',60],['Cable o cargador dañado',25],['Puerto roto',15]],g:'puerto'},
+ {t:'La pantalla o tapa se levantó',c:[['Batería hinchada',85],['Adhesivo despegado',15]],g:'bateria'},
+ {t:'No se escucha bien',c:[['Rejilla sucia',55],['Ajustes o Bluetooth',25],['Altavoz dañado',20]],g:'altavoz'},
+ {t:'Fotos borrosas o cámara negra',c:[['Lente sucio o rayado',50],['Módulo de cámara',35],['Software',15]],g:'camara'},
+ {t:'Se mojó',c:[['Agua dentro del equipo',100]],g:'agua'}
+];
+
+/* ========= Render ========= */
+const $=s=>document.querySelector(s);
+const difTxt={facil:'Fácil',media:'Media',dificil:'Difícil'};
+const clock='<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
+let filter='todas',symIdx=0;
+
+$('#hero-art').innerHTML=SC.hero();
+$('#stat-steps').textContent=GUIDES.reduce((a,g)=>a+g.steps.length,0);
+
+function renderGrid(){
+ $('#guide-grid').innerHTML=GUIDES.filter(g=>filter==='todas'||g.dif===filter).map(g=>`
+  <button class="card" data-g="${g.id}"><span class="art">${SC[g.art]()}</span>
+   <span class="body"><h3>${g.title}</h3><p>${g.desc}</p>
+   <span class="meta"><span class="pill ${g.dif}">${difTxt[g.dif]}</span><span class="pill time">${clock}${g.time}</span><span class="pill time">${g.steps.length} pasos</span></span></span></button>`).join('');
+}
+renderGrid();
+document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.f;document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));renderGrid()}));
+$('#guide-grid').addEventListener('click',e=>{const c=e.target.closest('[data-g]');if(c)location.hash='guia-'+c.dataset.g});
+
+function renderDiag(){
+ $('#symptoms').innerHTML=SYMPTOMS.map((s,i)=>`<button class="sym" data-i="${i}" aria-pressed="${i===symIdx}"><span class="dot"></span>${s.t}</button>`).join('');
+ const s=SYMPTOMS[symIdx],g=GUIDES.find(x=>x.id===s.g);
+ $('#diag-out').innerHTML=`<div class="eyebrow" style="margin:0">Causas más probables</div><h3>${s.t}</h3>
+  <ul class="causes">${s.c.map(([n,p])=>`<li><span class="pct">${p}%</span><span>${n}</span><span class="bar"><i style="width:${p}%"></i></span></li>`).join('')}</ul>
+  <p style="color:var(--muted);font-size:14px">Porcentajes orientativos según los casos más comunes en taller.</p>
+  <button class="btn" data-g="${g.id}">Abrir guía: ${g.title} →</button>`;
+}
+renderDiag();
+$('#symptoms').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b){symIdx=+b.dataset.i;renderDiag()}});
+$('#diag-out').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b)location.hash='guia-'+b.dataset.g});
+
+$('#tools').innerHTML=TOOLS.map(([n,d,f])=>`<div class="tool"><div class="art">${f()}</div><h3>${n}</h3><p>${d}</p></div>`).join('');
+const warnIc='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" style="color:var(--hot)"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg>';
+$('#safety').innerHTML=SAFETY.map(([t,d])=>`<div class="rule"><div class="ic">${warnIc}</div><div><h3>${t}</h3><p>${d}</p></div></div>`).join('');
+
+/* Visor */
+let cur=null,stepI=0;
+function openGuide(id){
+ cur=GUIDES.find(g=>g.id===id);if(!cur)return showHome();stepI=0;
+ $('#home').hidden=true;$('#guide').hidden=false;
+ $('#guide').innerHTML=`<div class="guide-top"><button class="back" id="back">← Todas las guías</button></div>
+  <div class="guide-head"><div><div class="eyebrow">Guía de reparación</div><h1>${cur.title}</h1><p>${cur.desc}</p></div>
+   <div class="meta"><span class="pill ${cur.dif}">${difTxt[cur.dif]}</span><span class="pill time">${clock}${cur.time}</span></div></div>
+  <div class="viewer"><div class="stage" id="stage"></div><div class="step-panel" id="panel"></div></div>
+  <div class="side">
+   <div class="box"><h3>Herramientas</h3><ul class="checklist">${cur.tools.map((t,i)=>`<li><label><input type="checkbox" id="tl-${cur.id}-${i}"><span>${t}</span></label></li>`).join('')}</ul></div>
+   <div class="box"><h3>Todos los pasos</h3><ol class="steps-list" id="slist"></ol></div>
+  </div>`;
+ $('#back').onclick=()=>{location.hash='guias'};
+ $('#slist').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b)go(+b.dataset.s)});
+ renderStep();window.scrollTo({top:0});
+}
+function renderStep(){
+ const s=cur.steps[stepI],n=cur.steps.length;
+ $('#stage').innerHTML=`<span class="badge">PASO ${stepI+1} / ${n}</span><div class="fade">${SC[s.sc]()}</div>`;
+ $('#panel').innerHTML=`<div class="eyebrow" style="margin:0">Paso ${stepI+1}</div><h2>${s.t}</h2><p class="txt">${s.d}</p>
+  ${s.list?`<ul>${s.list.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}
+  ${s.warn?`<div class="callout warn">${warnIc}<div><b>Cuidado.</b> ${s.warn}</div></div>`:''}
+  ${s.tip?`<div class="callout tip"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="color:var(--accent);flex:none"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/></svg><div><b>Consejo.</b> ${s.tip}</div></div>`:''}
+  <div class="stepper"><button class="btn ghost" id="prev" ${stepI===0?'disabled':''}>← Anterior</button>
+   <div class="dots">${cur.steps.map((_,i)=>`<button aria-label="Paso ${i+1}" data-s="${i}" class="${i<stepI?'done':i===stepI?'cur':''}"></button>`).join('')}</div>
+   <button class="btn" id="next">${stepI===n-1?'Terminar ✓':'Siguiente →'}</button></div>`;
+ $('#prev').onclick=()=>go(stepI-1);
+ $('#next').onclick=()=>stepI===n-1?(location.hash='guias'):go(stepI+1);
+ $('#panel .dots').onclick=e=>{const b=e.target.closest('[data-s]');if(b)go(+b.dataset.s)};
+ $('#slist').innerHTML=cur.steps.map((x,i)=>`<li><button data-s="${i}" class="${i===stepI?'cur':''}"><span class="n">${String(i+1).padStart(2,'0')}</span>${x.t}</button></li>`).join('');
+}
+function go(i){if(!cur)return;stepI=Math.max(0,Math.min(cur.steps.length-1,i));renderStep()}
+document.addEventListener('keydown',e=>{if($('#guide').hidden||e.target.tagName==='INPUT')return;if(e.key==='ArrowRight')go(stepI+1);if(e.key==='ArrowLeft')go(stepI-1)});
+
+function showHome(target){
+ cur=null;$('#guide').hidden=true;$('#home').hidden=false;
+ if(target){const el=document.getElementById(target);if(el)el.scrollIntoView({behavior:'smooth'})}
+}
+function route(){
+ const h=location.hash.slice(1);
+ if(h.startsWith('guia-'))openGuide(h.slice(5));
+ else showHome(['guias','diagnostico','herramientas','seguridad'].includes(h)?h:null);
+}
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{if(location.hash==='#'+b.dataset.go)showHome(b.dataset.go);else location.hash=b.dataset.go}));
+$('#home-btn').onclick=()=>{location.hash='';showHome();window.scrollTo({top:0,behavior:'smooth'})};
+window.addEventListener('hashchange',route);
+route();
+</script>
+
+</body></html>
